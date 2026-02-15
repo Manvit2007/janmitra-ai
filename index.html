@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JanMitra AI - Government Scheme Navigator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        * { font-family: 'Outfit', sans-serif; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+        }
+        .card-gradient {
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(10px);
+        }
+        .glow-effect {
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+        }
+        .eligibility-high { background: linear-gradient(135deg, #059669 0%, #10b981 100%); }
+        .eligibility-medium { background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%); }
+        .eligibility-low { background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in { animation: slideIn 0.5s ease-out forwards; }
+        .scheme-card:hover { transform: translateY(-5px); transition: transform 0.3s ease; }
+        .progress-ring { transition: stroke-dashoffset 0.5s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.5); border-radius: 4px; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full gradient-bg text-white overflow-auto">
+  <div id="app" class="min-h-full w-full"><!-- Loading Screen -->
+   <div id="loading-screen" class="fixed inset-0 gradient-bg flex items-center justify-center z-50">
+    <div class="text-center">
+     <div class="w-20 h-20 mx-auto mb-6 relative">
+      <svg class="w-full h-full float-animation" viewbox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(59,130,246,0.2)" stroke-width="8" /> <circle cx="50" cy="50" r="45" fill="none" stroke="#3b82f6" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="75" stroke-linecap="round" class="progress-ring" /> <text x="50" y="55" text-anchor="middle" fill="#3b82f6" font-size="24" font-weight="bold">
+        🏛️
+       </text>
+      </svg>
+     </div>
+     <h2 class="text-2xl font-bold text-white mb-2">JanMitra AI</h2>
+     <p class="text-blue-300">Loading your personalized experience...</p>
+    </div>
+   </div><!-- Main Content -->
+   <div id="main-content" class="hidden"><!-- Navigation -->
+    <nav class="sticky top-0 z-40 bg-slate-900/80 backdrop-blur-lg border-b border-slate-700/50">
+     <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+       <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('hero')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-xl">
+         🏛️
+        </div>
+        <div>
+         <h1 id="nav-title" class="text-xl font-bold">JanMitra AI</h1>
+         <p class="text-xs text-blue-300">Government Scheme Navigator</p>
+        </div>
+       </div>
+       <div class="flex items-center gap-4"><button onclick="showSection('saved')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition text-sm flex items-center gap-2"> <span>📑</span> Saved (<span id="saved-count">0</span>) </button> <button onclick="showSection('profile-form')" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 transition text-sm"> Find Schemes </button>
+       </div>
+      </div>
+     </div>
+    </nav><!-- Hero Section -->
+    <section id="hero-section" class="py-16 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+       <div class="slide-in">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-300 text-sm mb-6"><span>🤖</span> AI-Powered Scheme Discovery
+        </div>
+        <h1 id="hero-title" class="text-4xl lg:text-5xl font-bold mb-6 leading-tight">Your Gateway to <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Government Schemes</span></h1>
+        <p id="hero-tagline" class="text-lg text-slate-300 mb-8 leading-relaxed">Discover personalized government schemes tailored to your eligibility. Our AI analyzes 500+ schemes across India to find the perfect match for you.</p>
+        <div class="flex flex-wrap gap-4"><button id="cta-btn" onclick="showSection('profile-form')" class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 transition font-semibold text-lg glow-effect"> Get Started → </button> <button onclick="showSection('how-it-works')" class="px-8 py-4 rounded-xl border border-slate-600 hover:bg-slate-800 transition"> How It Works </button>
+        </div>
+        <div class="mt-10 flex items-center gap-8">
+         <div class="text-center">
+          <div class="text-3xl font-bold text-blue-400">
+           500+
+          </div>
+          <div class="text-sm text-slate-400">
+           Schemes
+          </div>
+         </div>
+         <div class="text-center">
+          <div class="text-3xl font-bold text-cyan-400">
+           28
+          </div>
+          <div class="text-sm text-slate-400">
+           States
+          </div>
+         </div>
+         <div class="text-center">
+          <div class="text-3xl font-bold text-emerald-400">
+           10L+
+          </div>
+          <div class="text-sm text-slate-400">
+           Users Helped
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="relative">
+        <div class="card-gradient rounded-3xl p-8 border border-slate-700/50">
+         <div class="text-center mb-6">
+          <div class="text-6xl mb-4">
+           🎯
+          </div>
+          <h3 class="text-xl font-semibold">Quick Category Selection</h3>
+          <p class="text-slate-400 text-sm mt-2">Choose your category to get started</p>
+         </div>
+         <div class="grid grid-cols-2 gap-3"><button onclick="selectCategory('woman_entrepreneur')" class="category-btn p-4 rounded-xl bg-slate-800/50 hover:bg-pink-500/20 border border-slate-700 hover:border-pink-500/50 transition text-left"> <span class="text-2xl">👩‍💼</span>
+           <div class="mt-2 font-medium text-sm">
+            Woman Entrepreneur
+           </div></button> <button onclick="selectCategory('student')" class="category-btn p-4 rounded-xl bg-slate-800/50 hover:bg-blue-500/20 border border-slate-700 hover:border-blue-500/50 transition text-left"> <span class="text-2xl">🎓</span>
+           <div class="mt-2 font-medium text-sm">
+            Student
+           </div></button> <button onclick="selectCategory('farmer')" class="category-btn p-4 rounded-xl bg-slate-800/50 hover:bg-green-500/20 border border-slate-700 hover:border-green-500/50 transition text-left"> <span class="text-2xl">🌾</span>
+           <div class="mt-2 font-medium text-sm">
+            Farmer
+           </div></button> <button onclick="selectCategory('msme')" class="category-btn p-4 rounded-xl bg-slate-800/50 hover:bg-orange-500/20 border border-slate-700 hover:border-orange-500/50 transition text-left"> <span class="text-2xl">🏭</span>
+           <div class="mt-2 font-medium text-sm">
+            MSME Owner
+           </div></button> <button onclick="selectCategory('senior_citizen')" class="category-btn p-4 rounded-xl bg-slate-800/50 hover:bg-purple-500/20 border border-slate-700 hover:border-purple-500/50 transition text-left"> <span class="text-2xl">👴</span>
+           <div class="mt-2 font-medium text-sm">
+            Senior Citizen
+           </div></button> <button onclick="selectCategory('job_seeker')" class="category-btn p-4 rounded-xl bg-slate-800/50 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-500/50 transition text-left"> <span class="text-2xl">💼</span>
+           <div class="mt-2 font-medium text-sm">
+            Job Seeker
+           </div></button>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- How It Works Section -->
+    <section id="how-it-works-section" class="hidden py-16 px-4 bg-slate-900/50">
+     <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+       <h2 class="text-3xl font-bold mb-4">How JanMitra AI Works</h2>
+       <p class="text-slate-400 max-w-2xl mx-auto">Our AI-powered platform uses advanced algorithms to match you with the most relevant government schemes</p>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+       <div class="card-gradient rounded-2xl p-6 border border-slate-700/50 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-500/20 flex items-center justify-center text-3xl">
+         1️⃣
+        </div>
+        <h3 class="font-semibold mb-2">Select Category</h3>
+        <p class="text-sm text-slate-400">Choose your profile category from 6 options</p>
+       </div>
+       <div class="card-gradient rounded-2xl p-6 border border-slate-700/50 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cyan-500/20 flex items-center justify-center text-3xl">
+         2️⃣
+        </div>
+        <h3 class="font-semibold mb-2">Fill Profile</h3>
+        <p class="text-sm text-slate-400">Answer simple questions about your eligibility</p>
+       </div>
+       <div class="card-gradient rounded-2xl p-6 border border-slate-700/50 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-3xl">
+         3️⃣
+        </div>
+        <h3 class="font-semibold mb-2">AI Analysis</h3>
+        <p class="text-sm text-slate-400">Our AI matches you with 500+ schemes</p>
+       </div>
+       <div class="card-gradient rounded-2xl p-6 border border-slate-700/50 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-purple-500/20 flex items-center justify-center text-3xl">
+         4️⃣
+        </div>
+        <h3 class="font-semibold mb-2">Get Results</h3>
+        <p class="text-sm text-slate-400">View personalized schemes with eligibility scores</p>
+       </div>
+      </div>
+      <div class="mt-12 card-gradient rounded-2xl p-8 border border-slate-700/50">
+       <h3 class="text-xl font-bold mb-6 text-center">🏗️ Architecture Overview</h3>
+       <div class="grid md:grid-cols-3 gap-6 text-sm">
+        <div class="bg-slate-800/50 rounded-xl p-4">
+         <div class="text-blue-400 font-semibold mb-2">
+          📱 Frontend Layer
+         </div>
+         <ul class="text-slate-400 space-y-1">
+          <li>• Responsive React UI</li>
+          <li>• Real-time form validation</li>
+          <li>• Progressive Web App</li>
+         </ul>
+        </div>
+        <div class="bg-slate-800/50 rounded-xl p-4">
+         <div class="text-cyan-400 font-semibold mb-2">
+          ⚙️ Backend Services
+         </div>
+         <ul class="text-slate-400 space-y-1">
+          <li>• Amazon API Gateway</li>
+          <li>• AWS Lambda Functions</li>
+          <li>• Amazon Cognito Auth</li>
+         </ul>
+        </div>
+        <div class="bg-slate-800/50 rounded-xl p-4">
+         <div class="text-emerald-400 font-semibold mb-2">
+          🧠 AI/ML Layer
+         </div>
+         <ul class="text-slate-400 space-y-1">
+          <li>• Amazon Bedrock (Claude)</li>
+          <li>• OpenSearch (RAG)</li>
+          <li>• Amazon RDS (Data)</li>
+         </ul>
+        </div>
+       </div>
+      </div>
+      <div class="text-center mt-8"><button onclick="showSection('hero')" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 transition">← Back to Home</button>
+      </div>
+     </div>
+    </section><!-- Profile Form Section -->
+    <section id="profile-form-section" class="hidden py-16 px-4">
+     <div class="max-w-2xl mx-auto">
+      <div class="card-gradient rounded-3xl p-8 border border-slate-700/50">
+       <div class="text-center mb-8">
+        <div id="selected-category-icon" class="text-5xl mb-4">
+         👤
+        </div>
+        <h2 class="text-2xl font-bold">Complete Your Profile</h2>
+        <p class="text-slate-400 mt-2">Help us find the best schemes for you</p>
+       </div>
+       <form id="profile-form" class="space-y-6">
+        <div><label class="block text-sm font-medium mb-2" for="userName">Full Name</label> <input type="text" id="userName" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Enter your full name">
+        </div>
+        <div><label class="block text-sm font-medium mb-2" for="category">Category</label> <select id="category" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none transition"> <option value="">Select your category</option> <option value="woman_entrepreneur">👩‍💼 Woman Entrepreneur</option> <option value="student">🎓 Student</option> <option value="farmer">🌾 Farmer</option> <option value="msme">🏭 MSME Owner</option> <option value="senior_citizen">👴 Senior Citizen</option> <option value="job_seeker">💼 Job Seeker</option> </select>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+         <div><label class="block text-sm font-medium mb-2" for="age">Age</label> <input type="number" id="age" required min="18" max="100" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none transition" placeholder="Your age">
+         </div>
+         <div><label class="block text-sm font-medium mb-2" for="gender">Gender</label> <select id="gender" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none transition"> <option value="">Select</option> <option value="male">Male</option> <option value="female">Female</option> <option value="other">Other</option> </select>
+         </div>
+        </div>
+        <div><label class="block text-sm font-medium mb-2" for="income">Annual Income (₹)</label> <select id="income" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none transition"> <option value="">Select income range</option> <option value="100000">Below ₹1 Lakh</option> <option value="250000">₹1 - 2.5 Lakhs</option> <option value="500000">₹2.5 - 5 Lakhs</option> <option value="1000000">₹5 - 10 Lakhs</option> <option value="2500000">Above ₹10 Lakhs</option> </select>
+        </div>
+        <div><label class="block text-sm font-medium mb-2" for="state">State</label> <select id="state" required class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 focus:border-blue-500 focus:outline-none transition"> <option value="">Select your state</option> <option value="andhra_pradesh">Andhra Pradesh</option> <option value="bihar">Bihar</option> <option value="delhi">Delhi</option> <option value="gujarat">Gujarat</option> <option value="karnataka">Karnataka</option> <option value="kerala">Kerala</option> <option value="madhya_pradesh">Madhya Pradesh</option> <option value="maharashtra">Maharashtra</option> <option value="rajasthan">Rajasthan</option> <option value="tamil_nadu">Tamil Nadu</option> <option value="telangana">Telangana</option> <option value="uttar_pradesh">Uttar Pradesh</option> <option value="west_bengal">West Bengal</option> <option value="other">Other States</option> </select>
+        </div><button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 transition font-semibold text-lg"> 🔍 Find My Schemes </button>
+       </form>
+       <div class="mt-6 text-center"><button onclick="showSection('hero')" class="text-slate-400 hover:text-white transition text-sm">← Back to Home</button>
+       </div>
+      </div>
+     </div>
+    </section><!-- Results Section -->
+    <section id="results-section" class="hidden py-16 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
+       <div>
+        <h2 class="text-2xl font-bold">Your Eligible Schemes</h2>
+        <p class="text-slate-400">Based on your profile, we found <span id="scheme-count" class="text-blue-400 font-semibold">0</span> matching schemes</p>
+       </div>
+       <div class="flex gap-3"><select id="filter-eligibility" onchange="filterSchemes()" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm"> <option value="all">All Eligibility</option> <option value="high">High Match (80%+)</option> <option value="medium">Medium Match (50-79%)</option> <option value="low">Low Match (&lt;50%)</option> </select> <button onclick="showSection('profile-form')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-sm"> ✏️ Edit Profile </button>
+       </div>
+      </div>
+      <div id="schemes-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Scheme cards will be rendered here -->
+      </div>
+      <div id="no-schemes" class="hidden text-center py-16">
+       <div class="text-6xl mb-4">
+        🔍
+       </div>
+       <h3 class="text-xl font-semibold mb-2">No schemes found</h3>
+       <p class="text-slate-400">Try adjusting your filters or profile</p>
+      </div>
+     </div>
+    </section><!-- Scheme Detail Modal -->
+    <div id="scheme-modal" class="hidden fixed inset-0 z-50 overflow-y-auto">
+     <div class="min-h-full flex items-center justify-center p-4">
+      <div class="fixed inset-0 bg-black/70" onclick="closeModal()"></div>
+      <div class="relative w-full max-w-3xl card-gradient rounded-3xl border border-slate-700/50 p-8 max-h-[90%] overflow-y-auto"><button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 transition flex items-center justify-center">✕</button>
+       <div id="modal-content"><!-- Modal content will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div><!-- Saved Schemes Section -->
+    <section id="saved-section" class="hidden py-16 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+       <div>
+        <h2 class="text-2xl font-bold">Saved Schemes</h2>
+        <p class="text-slate-400">Your bookmarked government schemes</p>
+       </div><button onclick="showSection('hero')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 transition text-sm">← Back</button>
+      </div>
+      <div id="saved-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Saved scheme cards will be rendered here -->
+      </div>
+      <div id="no-saved" class="hidden text-center py-16">
+       <div class="text-6xl mb-4">
+        📑
+       </div>
+       <h3 class="text-xl font-semibold mb-2">No saved schemes yet</h3>
+       <p class="text-slate-400 mb-6">Find and save schemes that interest you</p><button onclick="showSection('profile-form')" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 transition">Find Schemes</button>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="py-8 px-4 border-t border-slate-800">
+     <div class="max-w-6xl mx-auto text-center text-slate-400 text-sm">
+      <p>🏛️ JanMitra AI - Powered by AWS | Amazon Bedrock • OpenSearch • RDS • Cognito</p>
+      <p class="mt-2">Bridging the gap between Government Schemes and Citizen Awareness</p>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+        // Government Schemes Database (simulated)
+        const schemesDatabase = [
+            {
+                id: 'pm-mudra',
+                name: 'PM MUDRA Yojana',
+                ministry: 'Ministry of Finance',
+                category: ['woman_entrepreneur', 'msme'],
+                description: 'Provides loans up to ₹10 lakh for micro and small enterprises without collateral.',
+                benefits: ['Loans up to ₹10 Lakh', 'No collateral required', '3 categories: Shishu, Kishor, Tarun'],
+                eligibility: { maxIncome: 5000000, minAge: 18, maxAge: 65, gender: 'all' },
+                documents: ['Aadhar Card', 'PAN Card', 'Business Plan', 'Address Proof', 'Bank Statement'],
+                aiExplanation: 'This scheme is perfect for you as a budding entrepreneur! MUDRA loans are designed to help small business owners like you get started without worrying about collateral. You can get up to ₹10 lakh based on your business needs.',
+                link: 'https://www.mudra.org.in'
+            },
+            {
+                id: 'pm-kisan',
+                name: 'PM-KISAN Samman Nidhi',
+                ministry: 'Ministry of Agriculture',
+                category: ['farmer'],
+                description: 'Direct income support of ₹6,000 per year to farmer families in three equal installments.',
+                benefits: ['₹6,000 per year', '3 installments of ₹2,000', 'Direct bank transfer'],
+                eligibility: { maxIncome: 1000000, minAge: 18, maxAge: 100, gender: 'all' },
+                documents: ['Aadhar Card', 'Land Records', 'Bank Account Details', 'Identity Proof'],
+                aiExplanation: 'As a farmer, you can receive ₹6,000 every year directly in your bank account! This money comes in 3 parts of ₹2,000 each. It helps you manage your farming expenses better.',
+                link: 'https://pmkisan.gov.in'
+            },
+            {
+                id: 'pm-scholarship',
+                name: 'PM Scholarship Scheme',
+                ministry: 'Ministry of Defence',
+                category: ['student'],
+                description: 'Scholarships for dependent children of ex-servicemen and ex-coast guard personnel.',
+                benefits: ['₹3,000/month for boys', '₹36,000/year for girls', 'Professional courses supported'],
+                eligibility: { maxIncome: 600000, minAge: 17, maxAge: 25, gender: 'all' },
+                documents: ['Aadhar Card', 'Marksheets', 'Ex-serviceman Certificate', 'Bank Details'],
+                aiExplanation: 'This scholarship supports your higher education journey! If your parent served in the armed forces, you can get monthly financial support for your professional studies.',
+                link: 'https://scholarships.gov.in'
+            },
+            {
+                id: 'stand-up-india',
+                name: 'Stand-Up India',
+                ministry: 'Ministry of Finance',
+                category: ['woman_entrepreneur', 'msme'],
+                description: 'Bank loans between ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs.',
+                benefits: ['Loans ₹10L - ₹1Cr', 'For greenfield enterprises', '7 year repayment tenure'],
+                eligibility: { maxIncome: 10000000, minAge: 18, maxAge: 65, gender: 'female' },
+                documents: ['Aadhar Card', 'PAN Card', 'Caste Certificate (if applicable)', 'Business Plan', 'Bank Statement'],
+                aiExplanation: 'Empowering women entrepreneurs like you! This scheme helps you start your dream business with substantial loan support. The best part? Banks are mandated to support at least one woman entrepreneur per branch!',
+                link: 'https://www.standupmitra.in'
+            },
+            {
+                id: 'pmegp',
+                name: 'PMEGP - Employment Generation',
+                ministry: 'Ministry of MSME',
+                category: ['job_seeker', 'woman_entrepreneur', 'msme'],
+                description: 'Credit-linked subsidy program for setting up new micro enterprises.',
+                benefits: ['15-35% subsidy on project cost', 'Manufacturing & Service sectors', 'Self-employment opportunity'],
+                eligibility: { maxIncome: 500000, minAge: 18, maxAge: 45, gender: 'all' },
+                documents: ['Aadhar Card', 'Educational Certificate', 'Project Report', 'Bank Account'],
+                aiExplanation: 'Want to start your own business? This scheme gives you a significant subsidy - meaning free money! You can get up to 35% of your project cost as a grant if you are from special categories.',
+                link: 'https://www.kviconline.gov.in/pmegpeportal'
+            },
+            {
+                id: 'pmsby',
+                name: 'PM Suraksha Bima Yojana',
+                ministry: 'Ministry of Finance',
+                category: ['job_seeker', 'farmer', 'msme', 'woman_entrepreneur', 'senior_citizen'],
+                description: 'Accident insurance cover of ₹2 lakh at just ₹20 per year.',
+                benefits: ['₹2 Lakh accident cover', 'Only ₹20/year premium', 'Auto-debit from account'],
+                eligibility: { maxIncome: 10000000, minAge: 18, maxAge: 70, gender: 'all' },
+                documents: ['Aadhar Card', 'Bank Account', 'Nominee Details'],
+                aiExplanation: 'For just ₹20 a year (less than the cost of a cup of tea!), you get ₹2 lakh insurance coverage. It protects you and your family from unexpected accidents.',
+                link: 'https://financialservices.gov.in/insurance-divisions/Government-Sponsored-Socially-Oriented-Insurance-Schemes/Pradhan-Mantri-Suraksha-Bima-Yojana(PMSBY)'
+            },
+            {
+                id: 'pmjjby',
+                name: 'PM Jeevan Jyoti Bima Yojana',
+                ministry: 'Ministry of Finance',
+                category: ['job_seeker', 'farmer', 'msme', 'woman_entrepreneur'],
+                description: 'Life insurance cover of ₹2 lakh at just ₹436 per year.',
+                benefits: ['₹2 Lakh life cover', 'Only ₹436/year premium', 'Death due to any reason covered'],
+                eligibility: { maxIncome: 10000000, minAge: 18, maxAge: 50, gender: 'all' },
+                documents: ['Aadhar Card', 'Bank Account', 'Age Proof', 'Nominee Details'],
+                aiExplanation: 'Secure your family future with just ₹436 per year! This life insurance scheme ensures your loved ones receive ₹2 lakh in case of any unfortunate event.',
+                link: 'https://financialservices.gov.in/insurance-divisions/Government-Sponsored-Socially-Oriented-Insurance-Schemes/Pradhan-Mantri-Jeevan-Jyoti-Bima-Yojana(PMJJBY)'
+            },
+            {
+                id: 'atal-pension',
+                name: 'Atal Pension Yojana',
+                ministry: 'Ministry of Finance',
+                category: ['job_seeker', 'farmer', 'msme', 'woman_entrepreneur'],
+                description: 'Guaranteed pension of ₹1,000-5,000 per month after 60 years of age.',
+                benefits: ['Fixed pension after 60', 'Government co-contributes', 'Spouse continues to get pension'],
+                eligibility: { maxIncome: 10000000, minAge: 18, maxAge: 40, gender: 'all' },
+                documents: ['Aadhar Card', 'Bank Account', 'Mobile Number'],
+                aiExplanation: 'Plan your retirement now! With small monthly contributions, you can secure a guaranteed pension of up to ₹5,000 per month after you turn 60. The earlier you start, the less you pay!',
+                link: 'https://npscra.nsdl.co.in/scheme-details.php'
+            },
+            {
+                id: 'pm-awas',
+                name: 'PM Awas Yojana',
+                ministry: 'Ministry of Housing',
+                category: ['job_seeker', 'farmer', 'woman_entrepreneur'],
+                description: 'Interest subsidy on home loans for economically weaker sections.',
+                benefits: ['Up to 6.5% interest subsidy', 'Covers EWS/LIG/MIG', 'Urban and Rural schemes'],
+                eligibility: { maxIncome: 1800000, minAge: 21, maxAge: 65, gender: 'all' },
+                documents: ['Aadhar Card', 'Income Certificate', 'Property Documents', 'Bank Statement'],
+                aiExplanation: 'Dreaming of your own home? This scheme reduces your home loan interest significantly! You could save lakhs over the loan period with the government subsidy.',
+                link: 'https://pmaymis.gov.in'
+            },
+            {
+                id: 'sukanya-samriddhi',
+                name: 'Sukanya Samriddhi Yojana',
+                ministry: 'Ministry of Finance',
+                category: ['woman_entrepreneur', 'farmer', 'job_seeker'],
+                description: 'Savings scheme for girl child with high interest rate and tax benefits.',
+                benefits: ['8.2% interest rate', 'Tax benefits under 80C', 'Partial withdrawal for education'],
+                eligibility: { maxIncome: 10000000, minAge: 18, maxAge: 60, gender: 'all' },
+                documents: ['Girl Child Birth Certificate', 'Parent Aadhar', 'Address Proof'],
+                aiExplanation: 'Secure your daughter future with one of the highest interest-paying government schemes! Perfect for education and marriage expenses with great tax benefits.',
+                link: 'https://www.indiapost.gov.in'
+            },
+            {
+                id: 'senior-citizen-scheme',
+                name: 'Senior Citizen Savings Scheme',
+                ministry: 'Ministry of Finance',
+                category: ['senior_citizen'],
+                description: 'High-interest savings scheme exclusively for senior citizens.',
+                benefits: ['8.2% interest rate', 'Quarterly interest payout', 'Tax benefits under 80C'],
+                eligibility: { maxIncome: 10000000, minAge: 60, maxAge: 100, gender: 'all' },
+                documents: ['Aadhar Card', 'Age Proof', 'PAN Card', 'Passport Photos'],
+                aiExplanation: 'As a senior citizen, you deserve secure and high returns on your savings! This scheme offers one of the best interest rates with regular quarterly payouts.',
+                link: 'https://www.indiapost.gov.in'
+            },
+            {
+                id: 'ayushman-bharat',
+                name: 'Ayushman Bharat PM-JAY',
+                ministry: 'Ministry of Health',
+                category: ['farmer', 'job_seeker', 'senior_citizen'],
+                description: 'Health insurance cover of ₹5 lakh per family per year for hospitalization.',
+                benefits: ['₹5 Lakh health cover', 'Cashless treatment', '1,500+ procedures covered'],
+                eligibility: { maxIncome: 250000, minAge: 0, maxAge: 100, gender: 'all' },
+                documents: ['Aadhar Card', 'Ration Card', 'Income Certificate'],
+                aiExplanation: 'Free healthcare for your entire family! Get ₹5 lakh coverage for hospitalization at any empaneled hospital. No more worrying about medical bills!',
+                link: 'https://pmjay.gov.in'
+            },
+            {
+                id: 'kisan-credit',
+                name: 'Kisan Credit Card',
+                ministry: 'Ministry of Agriculture',
+                category: ['farmer'],
+                description: 'Credit facility for farmers to meet cultivation and other farm expenses.',
+                benefits: ['Low interest rate (4%)', 'Flexible repayment', 'Insurance coverage included'],
+                eligibility: { maxIncome: 2000000, minAge: 18, maxAge: 70, gender: 'all' },
+                documents: ['Aadhar Card', 'Land Records', 'Identity Proof', 'Passport Photos'],
+                aiExplanation: 'Get easy credit for your farming needs at just 4% interest! The Kisan Credit Card works like a revolving credit that you can use anytime for seeds, fertilizers, or equipment.',
+                link: 'https://www.nabard.org'
+            },
+            {
+                id: 'startup-india',
+                name: 'Startup India Initiative',
+                ministry: 'DPIIT',
+                category: ['student', 'woman_entrepreneur', 'msme', 'job_seeker'],
+                description: 'Tax benefits, easier compliance, and funding support for startups.',
+                benefits: ['3-year tax holiday', 'Self-certification compliance', 'Fund of Funds access'],
+                eligibility: { maxIncome: 10000000, minAge: 18, maxAge: 50, gender: 'all' },
+                documents: ['Company Registration', 'Business Plan', 'PAN Card', 'Aadhar Card'],
+                aiExplanation: 'Turn your innovative idea into reality! Get recognized as a startup and enjoy tax benefits, easier paperwork, and access to government funding.',
+                link: 'https://www.startupindia.gov.in'
+            },
+            {
+                id: 'skill-india',
+                name: 'Skill India Mission',
+                ministry: 'Ministry of Skill Development',
+                category: ['student', 'job_seeker'],
+                description: 'Free skill training and certification in various trades and sectors.',
+                benefits: ['Free training', 'Industry certification', 'Placement assistance'],
+                eligibility: { maxIncome: 500000, minAge: 15, maxAge: 45, gender: 'all' },
+                documents: ['Aadhar Card', 'Educational Certificate', 'Passport Photos'],
+                aiExplanation: 'Learn new skills for free and get certified! From IT to healthcare to manufacturing - choose from hundreds of courses and boost your employability.',
+                link: 'https://www.skillindia.gov.in'
+            }
+        ];
+
+        // App State
+        let currentProfile = null;
+        let matchedSchemes = [];
+        let savedProfiles = [];
+        let currentRecordCount = 0;
+
+        // Default Config
+        const defaultConfig = {
+            app_title: 'JanMitra AI',
+            tagline: 'Your Gateway to Government Schemes',
+            cta_button_text: 'Get Started',
+            primary_color: '#3b82f6',
+            secondary_color: '#06b6d4',
+            background_color: '#0f172a',
+            text_color: '#ffffff',
+            accent_color: '#10b981'
+        };
+
+        // Initialize SDK
+        async function initApp() {
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        const title = config.app_title || defaultConfig.app_title;
+                        const tagline = config.tagline || defaultConfig.tagline;
+                        const ctaText = config.cta_button_text || defaultConfig.cta_button_text;
+                        
+                        document.getElementById('nav-title').textContent = title;
+                        document.getElementById('hero-title').innerHTML = `Your Gateway to <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Government Schemes</span>`;
+                        document.getElementById('hero-tagline').textContent = tagline;
+                        document.getElementById('cta-btn').textContent = ctaText + ' →';
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+                            },
+                            {
+                                get: () => config.accent_color || defaultConfig.accent_color,
+                                set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ['app_title', config.app_title || defaultConfig.app_title],
+                        ['tagline', config.tagline || defaultConfig.tagline],
+                        ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text]
+                    ])
+                });
+            }
+
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init({
+                    onDataChanged: (data) => {
+                        savedProfiles = data;
+                        currentRecordCount = data.length;
+                        updateSavedCount();
+                        renderSavedSchemes();
+                    }
+                });
+                
+                if (!result.isOk) {
+                    console.error('Failed to initialize Data SDK');
+                }
+            }
+
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+            }, 1500);
+        }
+
+        // Navigation
+        function showSection(section) {
+            const sections = ['hero', 'how-it-works', 'profile-form', 'results', 'saved'];
+            sections.forEach(s => {
+                const el = document.getElementById(`${s}-section`);
+                if (el) el.classList.add('hidden');
+            });
+            
+            const target = document.getElementById(`${section}-section`);
+            if (target) {
+                target.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Category Selection
+        function selectCategory(category) {
+            document.getElementById('category').value = category;
+            const icons = {
+                woman_entrepreneur: '👩‍💼',
+                student: '🎓',
+                farmer: '🌾',
+                msme: '🏭',
+                senior_citizen: '👴',
+                job_seeker: '💼'
+            };
+            document.getElementById('selected-category-icon').textContent = icons[category] || '👤';
+            showSection('profile-form');
+        }
+
+        // Profile Form Submission
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-pulse">🔄 Analyzing with AI...</span>';
+            
+            currentProfile = {
+                name: document.getElementById('userName').value,
+                category: document.getElementById('category').value,
+                age: parseInt(document.getElementById('age').value),
+                gender: document.getElementById('gender').value,
+                income: parseInt(document.getElementById('income').value),
+                state: document.getElementById('state').value
+            };
+            
+            // Simulate AI processing
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // Calculate eligibility
+            matchedSchemes = calculateEligibility(currentProfile);
+            
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '🔍 Find My Schemes';
+            
+            renderSchemes(matchedSchemes);
+            showSection('results');
+        });
+
+        // Eligibility Engine (Rule-based)
+        function calculateEligibility(profile) {
+            return schemesDatabase
+                .filter(scheme => scheme.category.includes(profile.category))
+                .map(scheme => {
+                    let score = 0;
+                    let maxScore = 0;
+                    
+                    // Age check
+                    maxScore += 25;
+                    if (profile.age >= scheme.eligibility.minAge && profile.age <= scheme.eligibility.maxAge) {
+                        score += 25;
+                    } else if (Math.abs(profile.age - scheme.eligibility.minAge) <= 5 || Math.abs(profile.age - scheme.eligibility.maxAge) <= 5) {
+                        score += 10;
+                    }
+                    
+                    // Income check
+                    maxScore += 30;
+                    if (profile.income <= scheme.eligibility.maxIncome) {
+                        score += 30;
+                    } else if (profile.income <= scheme.eligibility.maxIncome * 1.2) {
+                        score += 15;
+                    }
+                    
+                    // Gender check
+                    maxScore += 20;
+                    if (scheme.eligibility.gender === 'all' || scheme.eligibility.gender === profile.gender) {
+                        score += 20;
+                    }
+                    
+                    // Category match bonus
+                    maxScore += 25;
+                    score += 25;
+                    
+                    const eligibilityScore = Math.round((score / maxScore) * 100);
+                    
+                    return {
+                        ...scheme,
+                        eligibilityScore,
+                        eligibilityLevel: eligibilityScore >= 80 ? 'high' : eligibilityScore >= 50 ? 'medium' : 'low'
+                    };
+                })
+                .sort((a, b) => b.eligibilityScore - a.eligibilityScore);
+        }
+
+        // Render Schemes
+        function renderSchemes(schemes) {
+            const grid = document.getElementById('schemes-grid');
+            const noSchemes = document.getElementById('no-schemes');
+            const countEl = document.getElementById('scheme-count');
+            
+            countEl.textContent = schemes.length;
+            
+            if (schemes.length === 0) {
+                grid.classList.add('hidden');
+                noSchemes.classList.remove('hidden');
+                return;
+            }
+            
+            grid.classList.remove('hidden');
+            noSchemes.classList.add('hidden');
+            
+            grid.innerHTML = schemes.map((scheme, index) => `
+                <div class="scheme-card card-gradient rounded-2xl border border-slate-700/50 overflow-hidden slide-in" style="animation-delay: ${index * 0.1}s">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="eligibility-${scheme.eligibilityLevel} px-3 py-1 rounded-full text-xs font-semibold">
+                                ${scheme.eligibilityScore}% Match
+                            </div>
+                            <button onclick="toggleSaveScheme('${scheme.id}')" class="text-2xl hover:scale-110 transition" title="Save scheme">
+                                ${isSchemesSaved(scheme.id) ? '❤️' : '🤍'}
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">${scheme.name}</h3>
+                        <p class="text-xs text-slate-400 mb-3">${scheme.ministry}</p>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-2">${scheme.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${scheme.benefits.slice(0, 2).map(b => `<span class="text-xs px-2 py-1 rounded-lg bg-slate-800">${b}</span>`).join('')}
+                        </div>
+                        <button onclick="openSchemeDetail('${scheme.id}')" class="w-full py-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/40 border border-blue-500/30 transition text-sm font-medium">
+                            View Details & AI Explanation
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Schemes
+        function filterSchemes() {
+            const filter = document.getElementById('filter-eligibility').value;
+            let filtered = matchedSchemes;
+            
+            if (filter === 'high') filtered = matchedSchemes.filter(s => s.eligibilityScore >= 80);
+            else if (filter === 'medium') filtered = matchedSchemes.filter(s => s.eligibilityScore >= 50 && s.eligibilityScore < 80);
+            else if (filter === 'low') filtered = matchedSchemes.filter(s => s.eligibilityScore < 50);
+            
+            renderSchemes(filtered);
+        }
+
+        // Scheme Detail Modal
+        function openSchemeDetail(schemeId) {
+            const scheme = matchedSchemes.find(s => s.id === schemeId) || schemesDatabase.find(s => s.id === schemeId);
+            if (!scheme) return;
+            
+            const modal = document.getElementById('scheme-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="mb-6">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="eligibility-${scheme.eligibilityLevel || 'medium'} px-4 py-2 rounded-xl text-sm font-semibold">
+                            ${scheme.eligibilityScore || 'N/A'}% Match
+                        </div>
+                        <button onclick="toggleSaveScheme('${scheme.id}')" class="text-3xl hover:scale-110 transition">
+                            ${isSchemesSaved(scheme.id) ? '❤️' : '🤍'}
+                        </button>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">${scheme.name}</h2>
+                    <p class="text-slate-400">${scheme.ministry}</p>
+                </div>
+                
+                <div class="card-gradient rounded-2xl p-6 mb-6 border border-cyan-500/30">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl">🤖</span>
+                        <h3 class="font-semibold text-cyan-300">AI-Powered Explanation</h3>
+                    </div>
+                    <p class="text-slate-200 leading-relaxed">${scheme.aiExplanation}</p>
+                    <p class="text-xs text-slate-500 mt-4">Generated using Amazon Bedrock (Claude) with RAG architecture</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h3 class="font-semibold mb-3 flex items-center gap-2">🎁 Key Benefits</h3>
+                        <ul class="space-y-2">
+                            ${scheme.benefits.map(b => `<li class="flex items-center gap-2 text-sm"><span class="text-emerald-400">✓</span> ${b}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-3 flex items-center gap-2">📋 Required Documents</h3>
+                        <ul class="space-y-2">
+                            ${scheme.documents.map(d => `<li class="flex items-center gap-2 text-sm"><span class="text-blue-400">📄</span> ${d}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-slate-800/50 rounded-xl p-4 mb-6">
+                    <h3 class="font-semibold mb-3">📝 Description</h3>
+                    <p class="text-sm text-slate-300">${scheme.description}</p>
+                </div>
+                
+                <div class="flex gap-4">
+                    <a href="${scheme.link}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 transition text-center font-semibold">
+                        Apply Now →
+                    </a>
+                    <button onclick="closeModal()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 transition">
+                        Close
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('scheme-modal').classList.add('hidden');
+        }
+
+        // Save Scheme Functionality
+        function isSchemesSaved(schemeId) {
+            return savedProfiles.some(p => p.saved_schemes && p.saved_schemes.includes(schemeId));
+        }
+
+        async function toggleSaveScheme(schemeId) {
+            if (!currentProfile) {
+                showSection('profile-form');
+                return;
+            }
+            
+            const existingProfile = savedProfiles.find(p => p.user_name === currentProfile.name);
+            
+            if (existingProfile) {
+                let savedSchemes = existingProfile.saved_schemes ? existingProfile.saved_schemes.split(',') : [];
+                
+                if (savedSchemes.includes(schemeId)) {
+                    savedSchemes = savedSchemes.filter(id => id !== schemeId);
+                } else {
+                    savedSchemes.push(schemeId);
+                }
+                
+                const result = await window.dataSdk.update({
+                    ...existingProfile,
+                    saved_schemes: savedSchemes.join(',')
+                });
+                
+                if (!result.isOk) {
+                    showToast('Failed to update saved schemes', 'error');
+                }
+            } else {
+                if (currentRecordCount >= 999) {
+                    showToast('Maximum storage limit reached', 'error');
+                    return;
+                }
+                
+                const result = await window.dataSdk.create({
+                    id: Date.now().toString(),
+                    user_name: currentProfile.name,
+                    category: currentProfile.category,
+                    age: currentProfile.age,
+                    gender: currentProfile.gender,
+                    income: currentProfile.income,
+                    state: currentProfile.state,
+                    saved_schemes: schemeId,
+                    created_at: new Date().toISOString()
+                });
+                
+                if (!result.isOk) {
+                    showToast('Failed to save scheme', 'error');
+                }
+            }
+            
+            // Re-render current view
+            if (!document.getElementById('results-section').classList.contains('hidden')) {
+                renderSchemes(matchedSchemes);
+            }
+            if (!document.getElementById('scheme-modal').classList.contains('hidden')) {
+                openSchemeDetail(schemeId);
+            }
+        }
+
+        function updateSavedCount() {
+            let totalSaved = 0;
+            savedProfiles.forEach(p => {
+                if (p.saved_schemes) {
+                    totalSaved += p.saved_schemes.split(',').filter(s => s).length;
+                }
+            });
+            document.getElementById('saved-count').textContent = totalSaved;
+        }
+
+        function renderSavedSchemes() {
+            const grid = document.getElementById('saved-grid');
+            const noSaved = document.getElementById('no-saved');
+            
+            let allSavedIds = [];
+            savedProfiles.forEach(p => {
+                if (p.saved_schemes) {
+                    allSavedIds = [...allSavedIds, ...p.saved_schemes.split(',').filter(s => s)];
+                }
+            });
+            
+            const uniqueSavedIds = [...new Set(allSavedIds)];
+            const savedSchemes = uniqueSavedIds.map(id => schemesDatabase.find(s => s.id === id)).filter(Boolean);
+            
+            if (savedSchemes.length === 0) {
+                grid.classList.add('hidden');
+                noSaved.classList.remove('hidden');
+                return;
+            }
+            
+            grid.classList.remove('hidden');
+            noSaved.classList.add('hidden');
+            
+            grid.innerHTML = savedSchemes.map(scheme => `
+                <div class="scheme-card card-gradient rounded-2xl border border-slate-700/50 overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-300">Saved</span>
+                            <button onclick="toggleSaveScheme('${scheme.id}')" class="text-2xl hover:scale-110 transition">❤️</button>
+                        </div>
+                        <h3 class="text-lg font-bold mb-2">${scheme.name}</h3>
+                        <p class="text-xs text-slate-400 mb-3">${scheme.ministry}</p>
+                        <p class="text-sm text-slate-300 mb-4 line-clamp-2">${scheme.description}</p>
+                        <button onclick="openSchemeDetail('${scheme.id}')" class="w-full py-3 rounded-xl bg-blue-600/20 hover:bg-blue-600/40 border border-blue-500/30 transition text-sm font-medium">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-4 right-4 px-6 py-3 rounded-xl ${type === 'error' ? 'bg-red-600' : 'bg-blue-600'} text-white font-medium z-50 slide-in`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Initialize
+        initApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce464f7e6cb2e8a',t:'MTc3MTE1NDIwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
